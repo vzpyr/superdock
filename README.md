@@ -14,7 +14,7 @@ Configurable home screen search widget for Android
 - Custom icon and color picking (with Material You support)
 - Search engine override via `selected_search_engine` secure setting using Shizuku
 
-## Android
+## Installation
 
 You can download Superdock from the [Releases](https://github.com/vzpyr/superdock/releases).
 
