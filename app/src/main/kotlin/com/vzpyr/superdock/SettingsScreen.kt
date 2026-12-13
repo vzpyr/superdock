@@ -41,7 +41,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.glance.appwidget.updateAll
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -67,7 +66,7 @@ fun SettingsScreen(store: ConfigStore) {
     fun persist(next: Config) {
         config = next
         store.save(next)
-        scope.launch { SearchBox().updateAll(context) }
+        scope.launch { SearchBox.refreshAll(context) }
     }
 
     target?.let { pending ->
@@ -143,7 +142,7 @@ fun SettingsScreen(store: ConfigStore) {
                                     refreshEngine(context)
                                 }
                                 if (refreshed) {
-                                    SearchBox().updateAll(context)
+                                    SearchBox.refreshAll(context)
                                     notify(context.getString(R.string.status_widget_refreshed))
                                 }
                             }
@@ -174,7 +173,7 @@ fun SettingsScreen(store: ConfigStore) {
                     scope.launch {
                         withContext(Dispatchers.IO) { writeEngine(context, packageName) }
                         engine = readEngine(context)
-                        SearchBox().updateAll(context)
+                        SearchBox.refreshAll(context)
                     }
                 },
             )
@@ -182,6 +181,11 @@ fun SettingsScreen(store: ConfigStore) {
             BackgroundSection(
                 colors = config.colors,
                 onChange = { persist(config.copy(colors = it)) },
+            )
+            SectionDivider()
+            SizeSection(
+                config = config,
+                onChange = ::persist,
             )
             SectionDivider()
             ActionsSection(
@@ -253,6 +257,12 @@ private fun SearchEngineSection(
 private fun BackgroundSection(colors: ColorSelection, onChange: (ColorSelection) -> Unit) {
     SectionHeader(stringResource(R.string.section_background))
     ColorControls(colors = colors, onChange = onChange)
+}
+
+@Composable
+private fun SizeSection(config: Config, onChange: (Config) -> Unit) {
+    SectionHeader(stringResource(R.string.section_size_shape))
+    SizeControls(config = config, onChange = onChange)
 }
 
 @Composable

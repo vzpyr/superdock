@@ -22,7 +22,15 @@
 
     <string name="section_search_engine">Search engine</string>
     <string name="section_background">Background</string>
+    <string name="section_size_shape">Size &amp; shape</string>
     <string name="section_actions">Actions</string>
+
+    <string name="label_width">Width</string>
+    <string name="label_height">Height</string>
+    <string name="label_corner_radius">Corner radius</string>
+    <string name="size_auto">Auto</string>
+    <string name="size_custom">Custom</string>
+    <string name="size_dp">%1$d dp</string>
 
     <string name="notice_shizuku_not_installed">Shizuku is not installed</string>
     <string name="notice_shizuku_not_running">Start Shizuku to change the engine</string>

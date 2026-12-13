@@ -15,6 +15,23 @@ enum class Side { Left, Center, Right }
 
 enum class ColorMode { MaterialYou, Custom }
 
+enum class DimensionMode { Auto, Custom }
+
+const val MIN_WIDTH_DP = 120
+const val MAX_WIDTH_DP = 480
+const val DEFAULT_WIDTH_DP = 320
+
+const val MIN_HEIGHT_DP = 32
+const val MAX_HEIGHT_DP = 96
+const val DEFAULT_HEIGHT_DP = 56
+
+const val MAX_RADIUS_DP = 48
+
+data class Dimension(
+    val mode: DimensionMode = DimensionMode.Auto,
+    val dp: Int = DEFAULT_HEIGHT_DP,
+)
+
 data class ColorSelection(
     val mode: ColorMode = ColorMode.MaterialYou,
     val paletteKey: PaletteKey = PaletteKey.SurfaceContainerHigh,
@@ -35,6 +52,9 @@ data class Config(
     val hint: String = "",
     val hintColor: ColorSelection = HintColor,
     val uniformPaddings: Boolean = true,
+    val width: Dimension = Dimension(dp = DEFAULT_WIDTH_DP),
+    val height: Dimension = Dimension(dp = DEFAULT_HEIGHT_DP),
+    val radius: Int = 0,
     val left: List<Slot> = emptyList(),
     val right: List<Slot> = emptyList(),
     val center: Slot = Slot(),
